@@ -13,8 +13,9 @@ public class ProjectionToggleController : MonoBehaviour
 
     private void UpdateProjection(bool isOn)
     {
-        VideoSession.Projection = isOn
-            ? VideoProjection.Video270
-            : VideoProjection.Video360;
+        if (isOn)
+            VideoSession.Projection = VideoProjection.Video270;
+        else
+            VideoSession.Projection = VideoProjection.Video360;
     }
 }
