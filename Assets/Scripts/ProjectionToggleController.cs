@@ -7,6 +7,8 @@ public class ProjectionToggleController : MonoBehaviour
 
     private void Start()
     {
+        projectionToggle.isOn = PlayerPrefs.GetInt("Projection", 0) == 1;
+
         UpdateProjection(projectionToggle.isOn);
         projectionToggle.onValueChanged.AddListener(UpdateProjection);
     }
@@ -17,5 +19,10 @@ public class ProjectionToggleController : MonoBehaviour
             VideoSession.Projection = VideoProjection.Video270;
         else
             VideoSession.Projection = VideoProjection.Video360;
+
+        PlayerPrefs.SetInt(
+                 "Projection",
+                    VideoSession.Projection == VideoProjection.Video270 ? 1 : 0);
+        PlayerPrefs.Save();
     }
 }

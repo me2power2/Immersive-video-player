@@ -16,5 +16,7 @@ public class PlayerController : MonoBehaviour
     private void OnPrepared(VideoPlayer source)
     {
         Debug.Log("Video prepared");
+        source.Play();
+        source.Pause();
     }
 }
