@@ -10,7 +10,7 @@ public class MouseLookController : MonoBehaviour
 
     private void Update()
     {
-        if (!Mouse.current.leftButton.isPressed)
+        /*if (!Mouse.current.leftButton.isPressed)
             return;
 
         Vector2 delta = Mouse.current.delta.ReadValue();
@@ -19,6 +19,6 @@ public class MouseLookController : MonoBehaviour
         pitch -= delta.y * sensitivity;
         pitch = Mathf.Clamp(pitch, -85f, 85f);
 
-        transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
+        transform.rotation = Quaternion.Euler(pitch, yaw, 0f);*/
     }
 }

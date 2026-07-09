@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class PlayerUIController : MonoBehaviour
 {
@@ -30,16 +31,23 @@ public void PlayPauseVideo()
     {
         SceneManager.LoadScene("Menu");
     }
-
     private void Update()
 {
-    if (!videoPlayer.isPrepared)
-        return;
-
-    if (videoPlayer.length > 0)
+    if (Keyboard.current.spaceKey.wasPressedThisFrame)
     {
-        progressSlider.value =
-            (float)(videoPlayer.time / videoPlayer.length);
+        PlayPauseVideo();
+    }
+
+    if (Keyboard.current.escapeKey.wasPressedThisFrame)
+    {
+        BackToMenu();
+    }
+
+    if (Keyboard.current.enterKey.wasPressedThisFrame ||
+        Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+    {
+        StopVideo();
     }
 }
+
 }
