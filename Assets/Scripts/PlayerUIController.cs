@@ -9,7 +9,16 @@ public class PlayerUIController : MonoBehaviour
 
  [SerializeField] private VideoPlayer videoPlayer;
  [SerializeField] private Slider progressSlider;
+ [SerializeField] private Image playPauseIcon;
 
+ [SerializeField] private Sprite playSprite;
+
+ [SerializeField] private Sprite pauseSprite;
+
+private void Start()
+{
+    UpdatePlayPauseIcon();
+}
 public void PlayPauseVideo()
 {
     if (videoPlayer.isPlaying)
@@ -20,6 +29,12 @@ public void PlayPauseVideo()
     {
         videoPlayer.Play();
     }
+    
+    UpdatePlayPauseIcon();
+}
+private void UpdatePlayPauseIcon()
+{
+    playPauseIcon.sprite = videoPlayer.isPlaying ? pauseSprite : playSprite;
 }
 
     public void StopVideo()
@@ -48,6 +63,7 @@ public void PlayPauseVideo()
     {
         StopVideo();
     }
+
 }
 
 }
