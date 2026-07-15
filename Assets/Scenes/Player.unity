@@ -666,6 +666,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00ba3c6bb18b44d72a0f0c1e62ff0cf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::XRRecenterController
+  xrCamera: {fileID: 821300675}
+  meshesParent: {fileID: 594623327}
 --- !u!1001 &784610939
 PrefabInstance:
   m_ObjectHideFlags: 0
