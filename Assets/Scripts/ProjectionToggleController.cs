@@ -16,13 +16,13 @@ public class ProjectionToggleController : MonoBehaviour
     private void UpdateProjection(bool isOn)
     {
         if (isOn)
-            VideoSession.Projection = VideoProjection.Video270;
-        else
             VideoSession.Projection = VideoProjection.Video360;
+        else
+            VideoSession.Projection = VideoProjection.Video270;
 
         PlayerPrefs.SetInt(
                  "Projection",
-                    VideoSession.Projection == VideoProjection.Video270 ? 1 : 0);
+                    VideoSession.Projection == VideoProjection.Video360 ? 1 : 0);
         PlayerPrefs.Save();
     }
 }
