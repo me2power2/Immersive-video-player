@@ -449,6 +449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   videoPlayer: {fileID: 1935374115}
+  videoRenderTexture: {fileID: 8400000, guid: e5a7a1f2f6215408ba3fe7dcd3a7b67d, type: 2}
 --- !u!4 &514293384
 Transform:
   m_ObjectHideFlags: 0
