@@ -471,7 +471,7 @@ GameObject:
   - component: {fileID: 439890948}
   - component: {fileID: 439890947}
   m_Layer: 6
-  m_Name: HeadsetUI
+  m_Name: HeadsetUI Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -687,7 +687,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2fadf230d1919748a9aa21d40f74619, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.XR.TrackedPoseDriver
-  m_TrackingType: 0
+  m_TrackingType: 1
   m_UpdateType: 0
   m_IgnoreTrackingState: 0
   m_PositionInput:
@@ -2215,12 +2215,12 @@ CanvasRenderer:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 812152877}
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 1907558341}
+  - {fileID: 439890950}
   - {fileID: 1099977717}
   - {fileID: 1014773503}
   - {fileID: 1138439617}
-  - {fileID: 812152877}
-  - {fileID: 439890950}
