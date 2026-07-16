@@ -15,7 +15,7 @@ public class XRRecenterController : MonoBehaviour
         }
     }
 
-    private void CenterVideo()
+    public void CenterVideo()
     {
         Vector3 lookDirection = xrCamera.forward;
         lookDirection.y = 0f;
