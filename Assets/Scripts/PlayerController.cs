@@ -8,22 +8,31 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        videoPlayer.prepareCompleted += OnPrepared;
+        videoPlayer.frameReady += OnFrameReady;
+        videoPlayer.sendFrameReadyEvents = true;
+
+        videoPlayer.targetTexture = videoRenderTexture;
         videoPlayer.url = VideoSession.VideoPath;
 
-        videoPlayer.prepareCompleted += OnPrepared;
+        ClearRenderTexture();
         videoPlayer.Prepare();
+    }
+
+    private void OnDestroy()
+    {
+        videoPlayer.prepareCompleted -= OnPrepared;
+        videoPlayer.frameReady -= OnFrameReady;
     }
 
     private void OnPrepared(VideoPlayer source)
     {
-        Debug.Log("Video prepared");
+        int width = (int)source.width;
+        int height = (int)source.height;
 
-    int width = (int)source.width;
-    int height = (int)source.height;
-
-    if (width > 0 && height > 0 &&
-        (videoRenderTexture.width != width ||
-         videoRenderTexture.height != height))
+        if (width > 0 && height > 0 &&
+            (videoRenderTexture.width != width ||
+             videoRenderTexture.height != height))
         {
             videoRenderTexture.Release();
             videoRenderTexture.width = width;
@@ -33,7 +42,21 @@ public class PlayerController : MonoBehaviour
             source.targetTexture = videoRenderTexture;
         }
 
+        ClearRenderTexture();
         source.Play();
+    }
+
+    private void OnFrameReady(VideoPlayer source, long frameIndex)
+    {
+        source.frameReady -= OnFrameReady;
         source.Pause();
+    }
+
+    private void ClearRenderTexture()
+    {
+        RenderTexture previous = RenderTexture.active;
+        RenderTexture.active = videoRenderTexture;
+        GL.Clear(true, true, Color.black);
+        RenderTexture.active = previous;
     }
 }
