@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.Video;
+using System;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private VideoPlayer videoPlayer;
     [SerializeField] private RenderTexture videoRenderTexture;
+
+    public event Action FirstFrameShown;
 
     private void Start()
     {
@@ -50,6 +53,7 @@ public class PlayerController : MonoBehaviour
     {
         source.frameReady -= OnFrameReady;
         source.Pause();
+        FirstFrameShown?.Invoke();
     }
 
     private void ClearRenderTexture()
