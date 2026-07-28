@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Video;
 using System;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -18,6 +19,8 @@ public class PlayerController : MonoBehaviour
         videoPlayer.targetTexture = videoRenderTexture;
         videoPlayer.url = VideoSession.VideoPath;
 
+        videoPlayer.loopPointReached += OnVideoFinished;
+
         ClearRenderTexture();
         videoPlayer.Prepare();
     }
@@ -26,6 +29,8 @@ public class PlayerController : MonoBehaviour
     {
         videoPlayer.prepareCompleted -= OnPrepared;
         videoPlayer.frameReady -= OnFrameReady;
+
+        videoPlayer.loopPointReached += OnVideoFinished;
     }
 
     private void OnPrepared(VideoPlayer source)
@@ -62,5 +67,10 @@ public class PlayerController : MonoBehaviour
         RenderTexture.active = videoRenderTexture;
         GL.Clear(true, true, Color.black);
         RenderTexture.active = previous;
+    }
+
+    private void OnVideoFinished(VideoPlayer source)
+    {
+        SceneManager.LoadScene("Menu");
     }
 }
