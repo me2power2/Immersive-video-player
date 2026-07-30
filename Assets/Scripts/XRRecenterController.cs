@@ -15,6 +15,14 @@ public class XRRecenterController : MonoBehaviour
         }
     }
 
+    private IEnumerator Start()
+    {
+        // Allow XR tracking to update after the Player scene loads.
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        CenterVideo();
+    }
+
     public void CenterVideo()
     {
         Vector3 lookDirection = xrCamera.forward;
