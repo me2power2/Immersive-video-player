@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour
 
         videoPlayer.loopPointReached += OnVideoFinished;
 
+        videoPlayer.isLooping = VideoSession.Loop;
+
         ClearRenderTexture();
         videoPlayer.Prepare();
     }
@@ -30,7 +32,7 @@ public class PlayerController : MonoBehaviour
         videoPlayer.prepareCompleted -= OnPrepared;
         videoPlayer.frameReady -= OnFrameReady;
 
-        videoPlayer.loopPointReached += OnVideoFinished;
+        videoPlayer.loopPointReached -= OnVideoFinished;
     }
 
     private void OnPrepared(VideoPlayer source)
@@ -69,8 +71,11 @@ public class PlayerController : MonoBehaviour
         RenderTexture.active = previous;
     }
 
-    private void OnVideoFinished(VideoPlayer source)
+   private void OnVideoFinished(VideoPlayer source)
     {
+    if (!source.isLooping)
+        {
         SceneManager.LoadScene("Menu");
+        }
     }
 }

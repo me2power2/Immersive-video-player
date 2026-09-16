@@ -10,7 +10,8 @@ public class PlayerUIController : MonoBehaviour
  [SerializeField] private VideoPlayer videoPlayer;
  [SerializeField] private Slider progressSlider;
  [SerializeField] private Image playPauseIcon;
-
+ [SerializeField] private Toggle loopToggle;
+[SerializeField] private VideoFadeController videoFadeController;
  [SerializeField] private Sprite playSprite;
 
  [SerializeField] private Sprite pauseSprite;
@@ -18,6 +19,11 @@ public class PlayerUIController : MonoBehaviour
 private void Start()
 {
     UpdatePlayPauseIcon();
+
+    loopToggle.isOn = VideoSession.Loop;
+    videoPlayer.isLooping = VideoSession.Loop;
+
+    loopToggle.onValueChanged.AddListener(UpdateLoop);
 }
 public void PlayPauseVideo()
 {
@@ -44,8 +50,18 @@ private void UpdatePlayPauseIcon()
 
     public void BackToMenu()
     {
-        SceneManager.LoadScene("Menu");
+        videoFadeController.FadeOutAndReturnToMenu();
     }
+
+private void UpdateLoop(bool isOn)
+{
+    VideoSession.Loop = isOn;
+    videoPlayer.isLooping = isOn;
+
+    PlayerPrefs.SetInt("Loop", isOn ? 1 : 0);
+    PlayerPrefs.Save();
+}
+
     private void Update()
 {
     if (Keyboard.current.spaceKey.wasPressedThisFrame)

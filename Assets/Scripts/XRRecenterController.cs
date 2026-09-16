@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
+//TODO: Move XRRecenterController to the Player scene or make it ignore the Menu scene.
 public class XRRecenterController : MonoBehaviour
 {
     [SerializeField] private Transform xrCamera;

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Video;
+using UnityEngine.SceneManagement;
 
 public class VideoFadeController : MonoBehaviour
 {
@@ -31,6 +32,9 @@ public class VideoFadeController : MonoBehaviour
 
     private void Update()
     {
+        if (videoPlayer.isLooping)
+            return;
+
         if (endingFadeStarted || !videoPlayer.isPlaying || videoPlayer.length <= 0)
             return;
 
@@ -46,6 +50,17 @@ public class VideoFadeController : MonoBehaviour
     private void FadeIn()
     {
         StartCoroutine(Fade(1f, 0f, fadeInDuration));
+    }
+
+    public void FadeOutAndReturnToMenu()
+{
+    StartCoroutine(FadeOutThenLoadMenu());
+}
+
+    private IEnumerator FadeOutThenLoadMenu()
+    {
+        yield return StartCoroutine(Fade(0f, 1f, fadeInDuration));
+        SceneManager.LoadScene("Menu");
     }
 
     private IEnumerator Fade(float from, float to, float duration)
